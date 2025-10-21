@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Brilliant! | Interactive Special</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Balsamiq Sans and Inter Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Load confetti library for fun effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        /* New Cute/Kawaii Theme Colors */
+        :root {
+            --primary-pink: #FF69B4; /* Hot Pink */
+            --secondary-teal: #00CED1; /* Deep Sky Blue/Teal */
+            --accent-yellow: #FFD700; /* Gold */
+            --soft-white: #FAF9F6;
+            --deep-purple: #4B0082;
+            --background-light: #F0F4F8; /* Light blue-grey background */
+        }
+
+        /* Base Styling */
+        body {
+            font-family: 'Balsamiq Sans', cursive, 'Inter', sans-serif;
+            color: var(--deep-purple);
+            min-height: 100vh;
+            background-color: var(--background-light); /* LIGHT COLOR REQUESTED */
+            overflow-x: hidden; 
+            position: relative; 
+            overflow-y: scroll;
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- 1. DYNAMIC LIVE MOVING BACKGROUND EFFECT --- */
+        /* ---------------------------------------------------- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%; 
+            height: 200%;
+            background: radial-gradient(
+                circle at 20% 80%,
+                rgba(255, 105, 180, 0.4) 0%, /* Clear Pink */
+                transparent 30%
+            ),
+            radial-gradient(
+                circle at 80% 20%,
+                rgba(0, 206, 209, 0.4) 0%,  /* Clear Teal */
+                transparent 30%
+            ),
+            radial-gradient(
+                circle at 50% 50%,
+                rgba(255, 215, 0, 0.4) 0%,  /* Clear Yellow */
+                transparent 30%
+            );
+            z-index: -2; 
+            opacity: 1; 
+            animation: backgroundShift 30s linear infinite alternate; 
+        }
+
+        @keyframes backgroundShift {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.1); }
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- 2. FLOATING BIRTHDAY ELEMENTS --- */
+        /* ---------------------------------------------------- */
+        .floating-element {
+            position: fixed;
+            font-size: 3rem; 
+            animation: floatAndRotate linear infinite;
+            z-index: -1; 
+            pointer-events: none;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+        }
+
+        @keyframes floatAndRotate {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+            25% { transform: translate(15vw, 25vh) rotate(90deg); opacity: 1; }
+            50% { transform: translate(-5vw, 50vh) rotate(180deg); opacity: 0.8; }
+            75% { transform: translate(25vw, 75vh) rotate(270deg); opacity: 1; }
+            100% { transform: translate(0, 100vh) rotate(360deg); opacity: 0.8; }
+        }
+        
+        /* Animated Header Text */
+        .cute-title {
+            color: var(--primary-pink);
+            text-shadow: 2px 2px 0 var(--soft-white), 4px 4px 0 var(--secondary-teal);
+            animation: bounce 2s infinite ease-in-out;
+            transition: all 0.3s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(1deg); }
+            50% { transform: translateY(-5px) rotate(-1deg); }
+        }
+
+        /* Main Card Style */
+        .kawaii-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 40px rgba(75, 0, 130, 0.15), 0 0 15px rgba(255, 105, 180, 0.5);
+            border: 4px solid var(--primary-pink);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative;
+        }
+
+        .kawaii-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(75, 0, 130, 0.25), 0 0 25px var(--primary-pink);
+        }
+
+        /* --- PHOTO EFFECT: Cute Polaroid Look (No Filter) --- */
+        .gallery-photo-container {
+            border: 10px solid var(--soft-white);
+            background-color: var(--soft-white);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: all 0.2s ease-out, box-shadow 0.3s ease-in-out; 
+            transform-origin: center;
+            will-change: transform; 
+            position: relative;
+        }
+        
+        .gallery-photo-container img {
+            transition: filter 0.4s ease-out, transform 0.2s ease-out;
+            position: relative;
+        }
+
+        .gallery-photo-container:hover {
+            z-index: 20;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px var(--secondary-teal); 
+            border-color: var(--secondary-teal);
+        }
+        
+        /* --- VIDEO CONTAINER STYLING --- */
+        .gallery-video-container {
+            background-color: white;
+            box-shadow: 0 10px 40px rgba(75, 0, 130, 0.15), 0 0 15px rgba(0, 206, 209, 0.5); 
+            border: 4px solid var(--secondary-teal); 
+            border-radius: 1.5rem;
+            padding: 1rem;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .gallery-video-container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 25px var(--secondary-teal); 
+        }
+        
+        .gallery-video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* --- GIFT BOX STYLES (DIMENSION FIX) --- */
+        /* ---------------------------------------------------- */
+        .gift-box {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+            background-color: var(--soft-white);
+            border-radius: 1rem;
+            border: 4px solid var(--deep-purple);
+            box-shadow: 0 8px 0 var(--deep-purple);
+            
+            /* Ensure it maintains a stable height even when content is hidden */
+            min-height: 12rem; /* Keep a minimum height for smaller screens */
+        }
+
+        .gift-box:hover:not(.opened) {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 0 var(--deep-purple);
+        }
+        
+        .gift-box:active:not(.opened) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--deep-purple);
+        }
+        
+        .gift-icon {
+            transition: opacity 0.5s;
+        }
+        
+        .gift-message {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.3s, transform 0.3s;
+            /* Make sure the absolute message fills the space correctly */
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex; /* Inherits from HTML, but keep here for safety */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem; /* Padding for the text content */
+        }
+
+        .gift-box.opened .gift-icon {
+            opacity: 0;
+            display: none; /* Hide icon completely */
+        }
+
+        .gift-box.opened .gift-message {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* ---------------------------------------------------- */
+
+
+        /* --- Other existing styles --- */
+        .cute-button {
+            background-color: var(--primary-pink);
+            color: white;
+            transition: all 0.2s ease-out;
+            box-shadow: 0 5px 0 var(--deep-purple);
+            border-bottom: 2px solid var(--deep-purple);
+        }
+        .cute-button:hover {
+            background-color: #FF85C1;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--deep-purple);
+        }
+        .cute-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--deep-purple);
+        }
+        .nav-button {
+            color: var(--deep-purple);
+            border: 2px solid var(--secondary-teal);
+            background-color: var(--soft-white);
+            transition: all 0.3s;
+        }
+        .nav-button:hover {
+            background-color: var(--secondary-teal);
+            color: white;
+            transform: scale(1.05);
+        }
+        .nav-button.active {
+            background-color: var(--primary-pink);
+            color: white;
+            border-color: white;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+        }
+        #floating-heart {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 4rem;
+            color: var(--primary-pink);
+            cursor: pointer;
+            z-index: 50;
+            animation: floatHeart 4s infinite ease-in-out, pulse 1.5s infinite;
+        }
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        @keyframes pulse {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--primary-pink)); }
+            50% { filter: drop-shadow(0 0 15px var(--primary-pink)); }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Floating Heart Counter -->
+    <div id="floating-heart" onclick="addHeart()">
+        <span role="img" aria-label="Heart Icon">💖</span>
+        <span id="heart-count" class="absolute bottom-0 right-0 bg-white text-xs px-2 py-0.5 rounded-full border-2 border-pink-500 font-bold text-pink-500 transform translate-x-3 translate-y-3">0</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 md:px-8 py-8 relative z-0">
+
+        <!-- Header / Logo Area -->
+        <header class="text-center mb-10">
+            <h1 class="text-6xl md:text-8xl font-black cute-title">
+                Happy Birthday, Brilliant!
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">
+                A Special Production for Vidhi ✨
+            </p>
+        </header>
+        
+        <!-- Navigation Menu -->
+        <nav class="flex justify-center mb-12 space-x-2 md:space-x-4 p-3 bg-white rounded-xl shadow-lg border-2 border-teal-400 sticky top-0 z-10">
+            <button onclick="navigateTo('home')" id="nav-home" class="nav-button py-2 px-4 md:px-6 rounded-full text-sm md:text-lg active">
+                🏠 Home Special
+            </button>
+            <button onclick="navigateTo('gallery')" id="nav-gallery" class="nav-button py-2 px-4 md:px-6 rounded-full text-sm md:text-lg">
+                📸 Photo Vault
+            </button>
+            <button onclick="navigateTo('wishes')" id="nav-wishes" class="nav-button py-2 px-4 md:px-6 rounded-full text-sm md:text-lg">
+                💫 Future Wishes
+            </button>
+             <button onclick="navigateTo('gifts')" id="nav-gifts" class="nav-button py-2 px-4 md:px-6 rounded-full text-sm md:text-lg">
+                🎁 Unlock Gifts
+            </button>
+        </nav>
+
+        <!-- Dynamic Content Area -->
+        <main id="content-area">
+            
+            <!-- 1. HOME PAGE VIEW -->
+            <div id="page-home" class="page-view">
+                <section class="mb-12 kawaii-card p-6 md:p-10">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 mb-6 md:mb-0">
+                            <img src="./childhood.jpg" alt="Vidhi and Shrushti Special Photo" class="w-full rounded-xl object-cover object-center border-4 border-teal-400 shadow-xl" onerror="this.onerror=null;this.src='https://placehold.co/600x400/FF69B4/ffffff?text=Main+Birthday+Image';">
+                        </div>
+                        <div class="md:w-1/2 md:pl-10">
+                            <p class="text-xl font-bold text-teal-500 mb-2">New Release!</p>
+                            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-purple-800">VIDHI: Level Up!</h2>
+                            <p class="text-gray-600 max-w-xl mb-6">Press play to unlock a heart-warming, custom-made birthday letter from Shrushti, celebrating the best friend ever! 🎉</p>
+                            <button id="letterButton" onclick="toggleLetter()" class="cute-button font-bold py-3 px-8 rounded-full text-lg w-fit flex items-center transition duration-300">
+                                <span class="text-2xl mr-2">💌</span> READ THE LETTER
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <div id="letterModal" class="p-6 md:p-10 rounded-xl shadow-xl hidden my-8 bg-pink-50 border-4 border-pink-400 relative">
+                    <div class="flex justify-between items-start mb-6 border-b border-pink-300 pb-3">
+                        <h3 class="text-2xl font-bold text-purple-800">The Birthday Letter: Special Edition</h3>
+                        <button onclick="toggleLetter()" class="text-gray-500 hover:text-pink-500 text-3xl">&times;</button>
+                    </div>
+                    <div class="text-gray-700 text-base leading-relaxed">
+                        <!-- START: REWRITTEN LETTER CONTENT -->
+                        <p class="mb-4 text-xl font-semibold text-pink-700">My dearest Vidhi,</p>
+                        
+                        <p class="mb-4">
+                            Happy Birthday to my human equivalent of a solar flare! Seriously, you're the **sunshine** in a funny way—sometimes blindingly bright, always warm, and I swear, I feel lighter just being near you! 🤣
+                        </p>
+                        
+                        <p class="mb-4">
+                            Thinking back to our childhood—from sharing silly secrets under the desk to navigating the absolute chaos of growing up—it's wild how much of my best life includes you. That bond, Vidhi, is titanium strong. It doesn't fade, it doesn't break, and it's the foundation of everything.
+                        </p>
+
+                        <p class="mb-4">
+                            And listen to me: No matter how many friends might betray you, no matter how many cities you change in the end, I will always, always stay with you. You're stuck with me for life. I'll show up with coffee, a map, and a solid plan to drag you onto the next adventure.
+                        </p>
+                        
+                        <p class="mb-4">
+                            You are kind, brilliant, and you deserve all the happiness this new year can offer. Thank you for simply being you.
+                        </p>
+                        
+                        <p class="text-sm italic text-gray-500">Agar main likhti rahi, toh yeh letter ek kitaab ban jaayega. Let's end it here. Happy Birthday, my bestie!</p>
+                        <p class="text-lg font-bold text-pink-600 mt-6 text-right">With endless love and appreciation, <br>Shrushti</p>
+                        <!-- END: REWRITTEN LETTER CONTENT -->
+                    </div>
+                </div>
+                <!-- Accolades/Badges Section -->
+                <section class="my-10">
+                    <h3 class="text-3xl font-bold text-purple-800 mb-6 flex items-center">
+                        <span class="mr-2">🏆</span> Vidhi's Top-Rated Accolades
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="accolade-card kawaii-card p-4 text-center"><span class="text-4xl block mb-2">🧊</span><p class="font-bold text-lg text-purple-800">Master of Chill</p><p class="text-xs text-gray-600">Max stress, min fuss.</p></div>
+                        <div class="accolade-card kawaii-card p-4 text-center"><span class="text-4xl block mb-2">👂</span><p class="font-bold text-lg text-purple-800">Ultimate Listener</p><p class="text-xs text-gray-600">Retention of all secrets.</p></div>
+                        <div class="accolade-card kawaii-card p-4 text-center"><span class="text-4xl block mb-2">☀️</span><p class="font-bold text-lg text-purple-800">The Joy Producer</p><p class="text-xs text-gray-600">Highest rating for happiness.</p></div>
+                        <div class="accolade-card kawaii-card p-4 text-center"><span class="text-4xl block mb-2">💃</span><p class="font-bold text-lg text-purple-800">Lifetime Dance Partner</p><p class="text-xs text-gray-600">Best beats, zero regrets.</p></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 2. PHOTO GALLERY PAGE VIEW -->
+            <div id="page-gallery" class="page-view hidden">
+                <section class="mb-12 kawaii-card p-6 md:p-10">
+                    <h3 class="text-4xl font-extrabold text-teal-600 mb-8 flex items-center">
+                        <span class="mr-3">💾</span> The Memory Vault
+                    </h3>
+                    <div class="text-center mb-8 p-4 bg-yellow-100 rounded-xl border-2 border-yellow-400">
+                        <p class="text-lg font-semibold text-purple-800"> **CHECK THIS OUT:** We added a **Birthday Highlight Reel**! Photos now look bright and adorable all the time! </p>
+                    </div>
+                    
+                    <!-- VIDEO ELEMENT (Resized, Centered, max-w-2xl) -->
+                    <div class="mb-10 gallery-video-container max-w-2xl mx-auto w-full"> 
+                        
+                        <video controls 
+                            class="w-full h-auto rounded-xl shadow-lg border-4 border-pink-400 bg-black" 
+                            poster="https://placehold.co/800x450/4B0082/FFFFFF?text=Birthday+Highlight+Reel+Loading">
+                            
+                            <!-- IMPORTANT: Replace the src with your actual video file name (e.g., ./my_birthday_vid.mp4) -->
+                            <source src="./vedio1.mp4" type="video/mp4">
+                            
+                            <!-- Fallback text -->
+                            <p>Your browser does not support the video tag. Please update your browser.</p>
+                        </video>
+
+                        <p class="text-center text-sm text-gray-700 mt-4 font-bold text-pink-600">WATCH THIS! The Birthday Highlight Reel! 🎬</p>
+                    </div>
+                    <!-- END VIDEO ELEMENT -->
+                    
+
+                    <!-- Photo Grid with 3D Parallax Tilt -->
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-12 relative place-items-center">
+
+                        <!-- Photo 1 -->
+                        <div id="photo-1" class="relative h-48 md:h-64 gallery-photo-container w-full max-w-[200px] col-span-1">
+                            <img src="./surprise.jpg" alt="Memory 1" class="w-full h-full object-cover">
+                            <p class="text-center text-xs text-gray-700 mt-2"></p>
+                        </div>
+                        
+                        <!-- Photo 2 -->
+                        <div id="photo-2" class="relative h-48 md:h-64 gallery-photo-container w-full max-w-[200px] col-span-1">
+                            <img src="./photo2.jpg" alt="Memory 2" class="w-full h-full object-cover">
+                            <p class="text-center text-xs text-gray-700 mt-2"></p>
+                        </div>
+
+                        <!-- Photo 3 -->
+                        <div id="photo-3" class="relative h-48 md:h-64 gallery-photo-container w-full max-w-[200px] col-span-1">
+                            <img src="./photo3.jpg" alt="Memory 3" class="w-full h-full object-cover">
+                            <p class="text-center text-xs text-gray-700 mt-2"></p>
+                        </div>
+                        
+                        <!-- Photo 4 -->
+                        <div id="photo-4" class="relative h-48 md:h-64 gallery-photo-container w-full max-w-[200px] col-span-1">
+                            <img src="./lastphoto.jpg" alt="Memory 4" class="w-full h-full object-cover">
+                            <p class="text-center text-xs text-gray-700 mt-2"></p>
+                        </div>
+
+                        
+
+                    </div>
+                </section>
+            </div>
+
+            <!-- 3. FUTURE WISHES PAGE VIEW -->
+            <div id="page-wishes" class="page-view hidden">
+                <section class="mb-12 kawaii-card p-6 md:p-10">
+                    <h3 class="text-4xl font-extrabold text-pink-600 mb-6 flex items-center">
+                        <span class="mr-3">✨</span> Dreaming Big: Future Wishes
+                    </h3>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Here are some wishes for your incredible journey ahead! May they all come true, and then some.
+                    </p>
+
+                    <!-- NEW IMAGE SECTION ADDED HERE -->
+                    <div class="mb-10 p-4 rounded-xl bg-teal-50 border-2 border-teal-400 shadow-lg">
+                        <h4 class="text-2xl font-bold text-teal-700 mb-4 text-center">Your Bright Future Awaits!</h4>
+                        <img src="./mba.jpg" 
+                            alt="Inspirational image for the future" 
+                            class="w-full h-auto rounded-lg shadow-xl border-4 border-yellow-300 object-cover">
+                    </div>
+                    <!-- END NEW IMAGE SECTION -->
+
+                    <ul class="space-y-6 text-left">
+                        <li class="p-4 bg-teal-50 border-l-4 border-teal-400 rounded-md shadow-md flex items-center">
+                            <span class="text-3xl mr-4">🚀</span>
+                            <div>
+                                <p class="font-bold text-purple-800 text-xl">Global Explorer Status</p>
+                                <p class="text-gray-600">Wish for many incredible trips, discovering new foods, and making memories across every continent!</p>
+                            </div>
+                        </li>
+                        <li class="p-4 bg-pink-50 border-l-4 border-pink-400 rounded-md shadow-md flex items-center">
+                            <span class="text-3xl mr-4">📚</span>
+                            <div>
+                                <p class="font-bold text-purple-800 text-xl">The Best Career Path</p>
+                                <p class="text-gray-600">May you find work that not only fulfills you but makes you jump out of bed every morning (after a good cup of coffee, of course!).</p>
+                            </div>
+                        </li>
+                        <li class="p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-md shadow-md flex items-center">
+                            <span class="text-3xl mr-4">😂</span>
+                            <div>
+                                <p class="font-bold text-purple-800 text-xl">Endless Laughter & Joy</p>
+                                <p class="text-gray-600">I wish you countless moments of absolute, stomach-hurting laughter, surrounded by people who lift you up.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- 4. UNLOCK GIFTS PAGE VIEW (DIMENSIONS FIXED) -->
+            <div id="page-gifts" class="page-view hidden">
+                 <section class="mb-12 kawaii-card p-6 md:p-10">
+                    <h3 class="text-4xl font-extrabold text-teal-600 mb-6 flex items-center">
+                        <span class="mr-3">🔑</span> Your Birthday Loot Drop
+                    </h3>
+                    <p class="text-lg text-gray-600 mb-10">
+                        Click on the gift boxes to unlock a special message just for you! (The boxes now hold their shape perfectly!)
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        
+                        <!-- Gift 1 - Added h-64 for stable dimension -->
+                        <div id="gift-1" class="gift-box p-6 md:p-8 h-64" onclick="openGift(1)">
+                            <div class="gift-icon">
+                                <span class="text-6xl block mb-3">🎁</span>
+                                <p class="font-bold text-lg text-purple-800">Gift Box 1: Compliment Boost</p>
+                            </div>
+                            <!-- Adjusted padding in gift-message HTML to match new layout -->
+                            <div class="gift-message bg-teal-50 rounded-xl p-4 flex items-center justify-center">
+                                <p class="text-xl font-bold text-teal-700">You are the most fiercely loyal friend anyone could ask for! 💯</p>
+                            </div>
+                        </div>
+
+                        <!-- Gift 2 - Added h-64 for stable dimension -->
+                        <div id="gift-2" class="gift-box p-6 md:p-8 h-64" onclick="openGift(2)">
+                            <div class="gift-icon">
+                                <span class="text-6xl block mb-3">🎀</span>
+                                <p class="font-bold text-lg text-purple-800">Gift Box 2: Wisdom Drop</p>
+                            </div>
+                            <!-- Adjusted padding in gift-message HTML to match new layout -->
+                            <div class="gift-message bg-pink-50 rounded-xl p-4 flex items-center justify-center">
+                                <p class="text-xl font-bold text-pink-700">Never stop believing in your wild ideas. They're usually genius!</p>
+                            </div>
+                        </div>
+
+                        <!-- Gift 3 - Added h-64 for stable dimension -->
+                        <div id="gift-3" class="gift-box p-6 md:p-8 h-64" onclick="openGift(3)">
+                            <div class="gift-icon">
+                                <span class="text-6xl block mb-3">👑</span>
+                                <p class="font-bold text-lg text-purple-800">Gift Box 3: Future Promise</p>
+                            </div>
+                            <!-- Adjusted padding in gift-message HTML to match new layout -->
+                            <div class="gift-message bg-yellow-50 rounded-xl p-4 flex items-center justify-center">
+                                <p class="text-xl font-bold text-yellow-700">I promise a mandatory spa day this year, on me! (Mark the calendar!)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12 pt-6 border-t border-gray-300">
+            <p>&copy; 2025 Made with 💖 by Shrushti. All rights reserved.</p>
+        </footer>
+
+    </div>
+    
+    <!-- Floating Elements Generation -->
+    <script>
+        // Array of cute emojis to float
+        const emojis = ['🎂', '🎈', '🎁', '✨', '💖', '🌟', '🥳'];
+        
+        function setupFloatingElements() {
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Randomize position
+                element.style.left = `${Math.random() * 100}vw`;
+                element.style.top = `-${Math.random() * 50}vh`; // Start off-screen above
+                
+                // Randomize speed and delay
+                const duration = 15 + Math.random() * 15; // 15s to 30s
+                const delay = Math.random() * 10; // 0s to 10s delay
+                element.style.animationDuration = `${duration}s`;
+                element.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(element);
+            }
+        }
+    </script>
+    
+    <!-- JS for Navigation, Hearts, and Gifts -->
+    <script>
+        // --- NAVIGATION LOGIC ---
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Deactivate all nav buttons
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show the selected page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Activate the current nav button
+            const targetButton = document.getElementById(`nav-${pageId}`);
+            if (targetButton) {
+                targetButton.classList.add('active');
+            }
+            
+            // Re-run confetti on section change for celebration!
+            if (pageId !== 'home') { // Don't run twice on load
+                confetti({
+                    particleCount: 80,
+                    spread: 120,
+                    origin: { y: 0.8 },
+                    colors: ['#FF69B4', '#00CED1', '#FFD700']
+                });
+            }
+        }
+        
+        // --- LETTER MODAL LOGIC ---
+        function toggleLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.toggle('hidden');
+            
+            if (!modal.classList.contains('hidden')) {
+                // Confetti blast when the letter is opened
+                confetti({
+                    particleCount: 100,
+                    spread: 160,
+                    origin: { y: 0.6 },
+                    colors: ['#FF69B4', '#00CED1', '#FFD700', '#FFFFFF']
+                });
+            }
+        }
+        
+        // --- GIFT UNLOCK LOGIC ---
+        function openGift(giftNumber) {
+            const giftBox = document.getElementById(`gift-${giftNumber}`);
+            if (!giftBox.classList.contains('opened')) {
+                giftBox.classList.add('opened');
+                // Play a cute animation on open
+                confetti({
+                    particleCount: 30,
+                    spread: 60,
+                    origin: { x: giftBox.getBoundingClientRect().left / window.innerWidth, y: giftBox.getBoundingClientRect().top / window.innerHeight },
+                    colors: ['#FF69B4', '#FFD700', '#FFFFFF']
+                });
+            }
+        }
+
+        // --- HEART COUNTER LOGIC ---
+        let heartCount = 0;
+        const maxHearts = 99; // Set a limit for fun
+
+        function addHeart() {
+            const heartElement = document.getElementById('floating-heart');
+            const countElement = document.getElementById('heart-count');
+            
+            if (heartCount < maxHearts) {
+                heartCount++;
+                countElement.textContent = heartCount;
+            } else {
+                countElement.textContent = '∞'; // Show infinity or a maxed-out symbol
+            }
+
+            // Simple animation on click
+            heartElement.classList.add('animate-ping-once');
+            setTimeout(() => {
+                heartElement.classList.remove('animate-ping-once');
+            }, 500);
+
+             // Occasional confetti blast on heart click
+             if (heartCount % 10 === 0) {
+                 confetti({
+                    particleCount: 50,
+                    spread: 100,
+                    origin: { x: Math.random(), y: Math.random() - 0.2 },
+                    colors: ['#FF69B4', '#00CED1']
+                });
+             }
+        }
+        
+        // --- DYNAMIC 3D PHOTO TILT LOGIC ---
+        const photoContainers = document.querySelectorAll('.gallery-photo-container');
+        
+        // Function to calculate and apply tilt
+        function handleTilt(e, photo) {
+            const bounds = photo.getBoundingClientRect();
+            const centerX = bounds.left + bounds.width / 2;
+            const centerY = bounds.top + bounds.height / 2;
+            
+            // Calculate mouse position relative to center (-1 to 1)
+            const x = (e.clientX - centerX) / (bounds.width / 2);
+            const y = (e.clientY - centerY) / (bounds.height / 2);
+            
+            // Tilt strength (max degrees)
+            const tiltX = -y * 8; // Negative Y for vertical tilt (up/down)
+            const tiltY = x * 8;  // Positive X for horizontal tilt (left/right)
+            
+            // Apply transform
+            photo.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.05)`;
+        }
+        
+        // Function to reset tilt
+        function resetTilt(photo) {
+            photo.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        }
+        
+        // Initial setup on window load
+        window.onload = function() {
+            // Initial Confetti
+            confetti({
+                particleCount: 150,
+                spread: 180,
+                origin: { y: 0.6 },
+                colors: ['#FF69B4', '#00CED1', '#FFD700', '#FFFFFF', '#4B0082']
+            });
+            navigateTo('home');
+
+            // --- Dynamic Photo Tilt Event Listeners ---
+            photoContainers.forEach(photo => {
+                photo.addEventListener('mousemove', (e) => handleTilt(e, photo));
+                photo.addEventListener('mouseleave', () => resetTilt(photo));
+            });
+            
+            // --- Generate Floating Birthday Elements ---
+            setupFloatingElements();
+        };
+    </script>
+    
+    <!-- Custom animation for the cute mascot -->
+    <style>
+        @keyframes ping-once {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-ping-once {
+            animation: ping-once 0.5s cubic-bezier(0, 0, 0.2, 1);
+        }
+    </style>
+</body>
+</html>
